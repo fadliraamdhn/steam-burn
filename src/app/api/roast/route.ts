@@ -45,14 +45,14 @@ export async function POST(req: NextRequest) {
         const topGame = games.length > 0 ? games.reduce((max, game) => game.playtime_forever > max.playtime_forever ? game : max) : null;
         
         const roastNickname = await roast(
-            `Make a medium length, funny roast for this Steam nickname and show the nickname: "${playerNickname}". 
-            Keep it natural, readable, and sarcastic in ${languageSafe}.
+            `Make a medium text response, funny roast for this Steam nickname, make a jokes if possible in nickname naming community, and show the nickname: "${playerNickname}". 
+            Keep it natural, readable, and sarcastic must in ${languageSafe}.
             Relate to common naming nickname jokes if possible.
             Limit to 1 sentence. No weird typos, no stretched letters, add some emoji.`
         );
 
         const roastTotalGames = await roast(
-            `Roast the fact that this player owns ${games.length} games. 
+            `Roast the fact that this player owns ${games.length} games and relating to life achievement, experiences, or many more. 
             Keep it medium length, funny, sarcastic, and readable in ${languageSafe}.
             Limit to 1 sentence. No weird typos, no repeated letters. add some emoji`
         );
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
         const roastPlaytime = topGame
         ? await roast(
             `Roast this total playtime show total time in text: ${(topGame.playtime_forever / 60).toFixed(1)} hours on "${topGame.name}". 
-            Keep it short, funny, and sarcastic in ${languageSafe}. 
+            Keep it in medium length text, funny, and sarcastic in must in ${languageSafe}. 
             You can relate it to wasting life, missing a job,wasting in another game, or skipping a degree. 
             Limit to 1 sentence. No weird typos, no stretched letters. add some emoji`
             )

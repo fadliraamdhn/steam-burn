@@ -13,7 +13,7 @@ export const roast = async (prompt: string) => {
         contents: prompt,
         config: {
             thinkingConfig: {
-                thinkingBudget: 1000
+                thinkingBudget: 2000
             }
         }
     });
